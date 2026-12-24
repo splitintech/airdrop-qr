@@ -1,5 +1,26 @@
 # @splitin/airdrop-qr
 
+**Hand someone a scannable link even when the phone displaying it is offline.**
+
+![An Acme Hosts card with a QR code and a readable destination](docs/screenshots/overview.png)
+
+*Generated from the included sample catalogue. The code points to example.com.*
+
+[Build from source](#build-your-first-kit) · [Command line](#cli) · [JavaScript API](#library) · [Card fields](#catalog-schema)
+
+## Build your first kit
+
+A host at a busy reception desk can keep directions, registration and feedback links in one folder. An event organizer can send a single card to a volunteer without giving them access to the rest of the catalogue.
+
+1. Clone and build using the commands below. Run `node dist/cli.js --out ./cards --catalog ./examples/sample-catalog.json`.
+2. Open `cards/index.html`, then open `hosts.html` on its own. The QR image travels inside the HTML file. Check the printed destination before sharing it.
+3. Scan with another phone. The displaying device can stay offline. The scanning device needs access to the destination.
+4. Copy the [example catalogue](examples/sample-catalog.json), give each destination its own slug and rebuild. Send a replacement card when an encoded URL changes.
+
+Anyone with the file can read the URL. Use ordinary public links and leave invitation tokens and private credentials out of the catalogue.
+
+### Source checkout
+
 Turn any URL catalog into **offline self-contained HTML cards** with embedded SVG QR codes. Open a file on a phone, AirDrop it, and someone else scans into the live URL.
 
 No CDN. No network needed to *display* the card — only the scanned destination hits the internet.
