@@ -26,6 +26,7 @@ Turn any URL catalog into **offline self-contained HTML cards** with embedded SV
 No CDN. No network needed to *display* the card — only the scanned destination hits the internet.
 
 ```sh
+# Requires Node.js 20 or newer
 git clone https://github.com/splitintech/airdrop-qr.git
 cd airdrop-qr
 npm ci
@@ -47,16 +48,16 @@ npm exec --offline -- airdrop-qr --out ./cards --catalog ./node_modules/@splitin
 
 ## CLI
 
-From a JSON catalog:
+After installing the tarball in your project, generate from a JSON catalog:
 
 ```bash
-npx airdrop-qr --out ./cards --catalog ./examples/sample-catalog.json
+npm exec --offline -- airdrop-qr --out ./cards --catalog ./node_modules/@splitin/airdrop-qr/examples/sample-catalog.json
 ```
 
 Or flags:
 
 ```bash
-npx airdrop-qr --out ./cards --brand "Acme" \
+npm exec --offline -- airdrop-qr --out ./cards --brand "Acme" \
   --url https://example.com/hosts --label "Hosts" --slug hosts \
   --url https://example.com/renters --label "Renters" --slug renters \
   --utm-source airdrop --utm-medium qr
@@ -97,17 +98,19 @@ See [`examples/sample-catalog.json`](examples/sample-catalog.json).
 | `utm.source` / `utm.medium` | no | When set, QR encodes UTM; visible link stays clean |
 | `accent` / `background` / `ink` | no | Theme colors |
 
-Each QR destination is the entry URL plus optional UTM (`utm_campaign` defaults to the slug). The tappable link under the QR is the clean URL.
+Each QR destination is the entry URL plus optional UTM (`utm_campaign` defaults to the slug). CLI-generated cards keep the tappable link under the QR at the clean URL. The browser API displays the encoded destination by default; pass `{ displayEncodedDestination: false }` as the second argument to `generateAssets` to use the clean URL there too.
 
 ## AirDrop
 
 1. Generate the kit. For a single card, send its named HTML file, such as `hosts.html`. For a whole kit, send the folder together with its index.
 2. On the receiving device, open the saved file while offline. If the file preview only shows source text or omits the code, use a browser or file viewer that can render standalone HTML with inline SVG.
-3. Scan the displayed card with a second camera and inspect the URL before opening it. The visible CLI link is the clean catalogue URL. A configured UTM suffix appears in the scanned URL. Reconnect the scanning device to visit the destination.
+3. Scan the displayed card with a second camera and inspect the URL before opening it. The printed link on CLI-generated cards is the clean catalogue URL. A configured UTM suffix appears in the scanned URL. Reconnect the scanning device to visit the destination.
 
 `index.html` lists every card when you share the folder.
 
 To reproduce the software checks, run `npm run check:packed` after building. For a rendered scan, install the test browsers with `npx playwright install chromium firefox webkit` and run `npm run check:viewers`. The latter moves two cards out of their kit, blocks network requests and decodes the on-screen pixels at desktop and mobile sizes. For physical acceptance, record the sending and receiving device/OS, file viewer and camera, the filenames, the two scanned destinations and the result after reconnecting.
+
+On 30 December 2026, detached cards passed these software checks in Chromium 147.0.7727.15, Firefox 148.0.2 and WebKit 26.4 on Ubuntu 24.04, including Pixel 7 and iPhone 13 layout profiles. Those profiles exercise rendering at mobile sizes; physical iOS/Android file viewers, AirDrop and camera scanning still need the device procedure above.
 
 ## License
 
