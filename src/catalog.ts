@@ -53,6 +53,9 @@ function parseEntry(value: unknown, index: number): AirdropQrEntry {
   if (!SLUG_RE.test(slug)) {
     throw new CatalogError(`entries[${index}]: slug must be kebab-case ([a-z0-9-])`);
   }
+  if (slug === "index") {
+    throw new CatalogError(`entries[${index}]: "index" is reserved for the kit index; choose another slug`);
+  }
   const label = requireString(value, "label", `entries[${index}]`);
   const url = normalizeUrl(requireString(value, "url", `entries[${index}]`), `entries[${index}]`);
   const blurb = optionalString(value, "blurb");

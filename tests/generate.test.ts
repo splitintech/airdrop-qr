@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -61,6 +61,19 @@ describe("parseCatalog", () => {
 });
 
 describe("generateKit", () => {
+  it("rejects a card that would overwrite the kit index before writing any files", async () => {
+    const outDir = tempOut();
+    await expect(generateKit({
+      brand: "Acme",
+      outDir,
+      entries: [
+        { slug: "directions", label: "Directions", url: "https://example.com/directions" },
+        { slug: "index", label: "Home", url: "https://example.com/" },
+      ],
+    })).rejects.toThrow(/"index" is reserved/);
+    expect(readdirSync(outDir)).toEqual([]);
+  });
+
   it("writes offline-safe HTML with SVG QR matching the UTM destination", async () => {
     const outDir = tempOut();
     const displayUrl = "https://example.com/hosts";

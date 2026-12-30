@@ -4,7 +4,7 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     browser: "src/browser.ts",
-    cli: "src/cli.ts",
+    cli: "src/bin.ts",
   },
   format: ["esm", "cjs"],
   dts: true,

@@ -28,15 +28,21 @@ No CDN. No network needed to *display* the card — only the scanned destination
 ```sh
 git clone https://github.com/splitintech/airdrop-qr.git
 cd airdrop-qr
-npm install
+npm ci
 npm test
 npm run build
 ```
 
-## Install
+## Install the CLI in another project
+
+Build from the source checkout above. Pack the built files and install that tarball in your consumer project. This is the tested distribution for version 0.2.0. Its public npm version URL returned 404 on 30 December 2026.
 
 ```bash
-npm install @splitin/airdrop-qr
+# In the built airdrop-qr checkout
+npm pack
+# In the consumer project, replace the path with the tarball just created
+npm install /path/to/splitin-airdrop-qr-0.2.0.tgz
+npm exec --offline -- airdrop-qr --out ./cards --catalog ./node_modules/@splitin/airdrop-qr/examples/sample-catalog.json
 ```
 
 ## CLI
@@ -84,7 +90,7 @@ See [`examples/sample-catalog.json`](examples/sample-catalog.json).
 | --- | --- | --- |
 | `brand` | yes | Wordmark on every card |
 | `entries[]` | yes | Non-empty |
-| `entries[].slug` | yes | kebab-case filename |
+| `entries[].slug` | yes | Unique kebab-case filename. `index` is reserved for the kit index. |
 | `entries[].label` | yes | Card title |
 | `entries[].url` | yes | Absolute `https://` URL |
 | `entries[].blurb` | no | Defaults to “Scan to open the link” |
@@ -95,11 +101,13 @@ Each QR destination is the entry URL plus optional UTM (`utm_campaign` defaults 
 
 ## AirDrop
 
-1. Generate cards into a folder.
-2. AirDrop one `.html` file or the whole folder.
-3. Open the file → full brightness → recipient scans with Camera.
+1. Generate the kit. For a single card, send its named HTML file, such as `hosts.html`. For a whole kit, send the folder together with its index.
+2. On the receiving device, open the saved file while offline. If the file preview only shows source text or omits the code, use a browser or file viewer that can render standalone HTML with inline SVG.
+3. Scan the displayed card with a second camera and inspect the URL before opening it. The visible CLI link is the clean catalogue URL. A configured UTM suffix appears in the scanned URL. Reconnect the scanning device to visit the destination.
 
 `index.html` lists every card when you share the folder.
+
+To reproduce the software checks, run `npm run check:packed` after building. For a rendered scan, install the test browsers with `npx playwright install chromium firefox webkit` and run `npm run check:viewers`. The latter moves two cards out of their kit, blocks network requests and decodes the on-screen pixels at desktop and mobile sizes. For physical acceptance, record the sending and receiving device/OS, file viewer and camera, the filenames, the two scanned destinations and the result after reconnecting.
 
 ## License
 

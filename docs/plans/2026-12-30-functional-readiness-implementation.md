@@ -60,3 +60,14 @@ Keep the prior standalone files usable. If a release fails on a device, point in
 - [src/browser.ts](https://github.com/splitintech/airdrop-qr/blob/8c68a5eae07267da671b09c5c0f93abcf96deccc/src/browser.ts)
 - [tests/generate.test.ts](https://github.com/splitintech/airdrop-qr/blob/8c68a5eae07267da671b09c5c0f93abcf96deccc/tests/generate.test.ts)
 - [tests/browser.test.ts](https://github.com/splitintech/airdrop-qr/blob/8c68a5eae07267da671b09c5c0f93abcf96deccc/tests/browser.test.ts)
+
+## Implementation results, 30 December 2026
+
+| Plan step | Result |
+| --- | --- |
+| 1. Build and inspect a clean kit | The installed `airdrop-qr` command previously exited 0 without generating any files. The executable now invokes the CLI after npm links it into a consumer. The sample produces two standalone card files and the kit index. Catalogue validation also rejects the reserved slug `index` before writing any output. |
+| 2. Verify real transfer | Physical AirDrop and a recipient-camera scan require an operator with two consenting devices. The README includes the two-card procedure and what to record. |
+| 3. Handle viewer differences | The viewer check moves a short and a long URL card to separate directories, blocks external traffic, checks the visible link and independently decodes the rendered QR pixels including the UTM query and fragment. The check runs on desktop browsers and mobile viewport profiles. |
+| 4. Qualify distribution | The packed package installs in a clean external project. ESM and CommonJS import both entry points, and invoking its installed CLI generates the sample kit. The public npm version URL returned 404. The README documents the source-built tarball route. |
+
+Run `npm ci`, `npm test`, `npm run build` and `npm run check:packed` from the repository. The [browser workflow](../../.github/workflows/ci.yml) runs `npm run check:viewers` on Linux with Chromium, Firefox and WebKit. Physical transfer evidence belongs to the tested device pair.

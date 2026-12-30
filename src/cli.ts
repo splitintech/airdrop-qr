@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import path from "node:path";
 
 import { CatalogError, loadCatalogFile, parseCatalog } from "./filesystem";
@@ -172,18 +171,4 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
     process.stderr.write(`${message}\n\n${usage()}\n`);
     return 1;
   }
-}
-
-const isDirect = process.argv[1]?.includes("cli");
-if (isDirect) {
-  main().then(
-    (code) => {
-      process.exitCode = code;
-    },
-    (error) => {
-      const message = error instanceof Error ? error.message : String(error);
-      process.stderr.write(`${message}\n`);
-      process.exitCode = 1;
-    },
-  );
 }
